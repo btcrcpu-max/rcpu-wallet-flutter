@@ -89,14 +89,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   }
 
   /// 复制文本到剪贴板并提示（带 mounted 保护）。
-  Future<void> _copyAddress(String text, String label) async {
-    await Clipboard.setData(ClipboardData(text: text));
-    if (!mounted) return;
-    final s = ref.read(appStringsProvider);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(s.copiedLabel(label))),
-    );
-  }
 
   Future<void> _exportMnemonic() async {
     final bio = ref.read(biometricAuthProvider);
@@ -250,7 +242,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final wallet = ref.watch(walletStateProvider);
     final s = ref.watch(appStringsProvider);
     final langSel = ref.watch(languageSelectionProvider);
 
