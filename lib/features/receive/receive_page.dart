@@ -19,9 +19,6 @@ class ReceivePage extends ConsumerStatefulWidget {
 class _ReceivePageState extends ConsumerState<ReceivePage> {
   final _amountController = TextEditingController();
 
-  /// true = 隐私地址（rcpux1），false = 明文地址（rcpu1）。
-  bool _showPrivate = true;
-
   @override
   void dispose() {
     _amountController.dispose();
@@ -42,8 +39,8 @@ class _ReceivePageState extends ConsumerState<ReceivePage> {
       );
     }
 
-    // 隐私与明文两种收款二维码都提供，由上方开关切换。
-    final addr = _showPrivate ? wallet.addresses!.private : wallet.addresses!.plain;
+    // CT 收款地址已关闭；只提供明文 rcpu1 收款地址。
+    final addr = wallet.addresses!.plain;
     final uri = _buildUri(addr, _amountController.text);
 
     return Scaffold(
@@ -52,23 +49,6 @@ class _ReceivePageState extends ConsumerState<ReceivePage> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            SegmentedButton<bool>(
-              segments: [
-                ButtonSegment<bool>(
-                  value: true,
-                  label: Text(s.privateSeg),
-                  icon: const Icon(Icons.lock_outline, size: 18),
-                ),
-                ButtonSegment<bool>(
-                  value: false,
-                  label: Text(s.plainSeg),
-                  icon: const Icon(Icons.public, size: 18),
-                ),
-              ],
-              selected: <bool>{_showPrivate},
-              onSelectionChanged: (v) =>
-                  setState(() => _showPrivate = v.first),
-            ),
             const SizedBox(height: 16),
             Center(
               child: Container(
@@ -91,7 +71,7 @@ class _ReceivePageState extends ConsumerState<ReceivePage> {
                   style: theme.textTheme.bodyLarge?.copyWith(fontFamily: 'monospace'),
                 ),
                 subtitle: Text(
-                    _showPrivate ? s.privateAddrHint : s.plainAddrHint),
+                    s.plainAddrHint),
                 trailing: IconButton(
                   icon: const Icon(Icons.copy),
                   onPressed: () async {

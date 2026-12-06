@@ -258,22 +258,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       appBar: AppBar(title: Text(s.navSettings)),
       body: ListView(
         children: [
-          if (wallet.isReady && wallet.addresses != null) ...[
-            _SettingsSection(title: s.addressManagement, children: [
-              ListTile(
-                leading: const Icon(Icons.visibility_off),
-                title: Text(s.privateAddress),
-                subtitle: SelectableText(wallet.addresses!.private.toString()),
-                trailing: IconButton(
-                  icon: const Icon(Icons.copy),
-                  onPressed: () => _copyAddress(
-                    wallet.addresses!.private.toString(),
-                    s.privateAddress,
-                  ),
-                ),
-              ),
-            ]),
-          ],
           _SettingsSection(title: s.security, children: [
             ListTile(
               leading: const Icon(Icons.fingerprint),
