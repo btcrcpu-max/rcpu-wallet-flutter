@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -89,14 +88,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   }
 
   /// 复制文本到剪贴板并提示（带 mounted 保护）。
-  Future<void> _copyAddress(String text, String label) async {
-    await Clipboard.setData(ClipboardData(text: text));
-    if (!mounted) return;
-    final s = ref.read(appStringsProvider);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(s.copiedLabel(label))),
-    );
-  }
 
   Future<void> _exportMnemonic() async {
     final bio = ref.read(biometricAuthProvider);
@@ -250,7 +241,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final wallet = ref.watch(walletStateProvider);
     final s = ref.watch(appStringsProvider);
     final langSel = ref.watch(languageSelectionProvider);
 
@@ -258,22 +248,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       appBar: AppBar(title: Text(s.navSettings)),
       body: ListView(
         children: [
-          if (wallet.isReady && wallet.addresses != null) ...[
-            _SettingsSection(title: s.addressManagement, children: [
-              ListTile(
-                leading: const Icon(Icons.visibility_off),
-                title: Text(s.privateAddress),
-                subtitle: SelectableText(wallet.addresses!.private.toString()),
-                trailing: IconButton(
-                  icon: const Icon(Icons.copy),
-                  onPressed: () => _copyAddress(
-                    wallet.addresses!.private.toString(),
-                    s.privateAddress,
-                  ),
-                ),
-              ),
-            ]),
-          ],
           _SettingsSection(title: s.security, children: [
             ListTile(
               leading: const Icon(Icons.fingerprint),
